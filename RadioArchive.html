@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #181818;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin: 0;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        select {
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: none;
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        #player {
+            margin: 30px auto;
+            max-width: 800px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    
+    <select id="playlistSelect">
+        <option value="">Select a playlist...</option>
+    </select>
+
+    <div id="player"></div>
+
+    <script>
+        // Store your iframe strings here
+        const playlists = {
+            "Crash bandicoot OST": `
+		<iframe
+			src="https://archive.org/embed/crash-bandicoot-1996-ost?playlist=1"
+			width="500"
+			height="30"
+			frameborder="0"
+ 			webkitallowfullscreen="true"
+			mozallowfullscreen="true"
+			allowfullscreen>
+		</iframe>
+            `,
+            "Ridge Racer 4 OST": `
+                <iframe
+                    src="https://archive.org/embed/r4ridgeracertype4directaudioflac?playlist=1"
+                    width="500"
+                    height="300"
+                    frameborder="0"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true"
+                    allowfullscreen>
+                </iframe>
+            `,
+            "TwistedMetalOST": `
+                <iframe src="https://archive.org/embed/989-studios-twisted-metal-duology-both-soundtracks?playlist=1" width="500" height="300" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+            `,
+            "Parasite EVE 1+2 OST": `
+                <iframe src="https://archive.org/embed/parasiteeveiiioriginalsoundtrackbox?playlist=1" width="500" height="300" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+            `,
+            "SquareEnixOST": `
+                <iframe src="https://archive.org/embed/square-enix-music-presents-life-style-relax-sqex-10512?playlist=1" width="500" height="300" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+            `,
+            "HitmanOST": `
+                <iframe src="https://archive.org/embed/Jepser-Kyd-Hitman-Codename-47-Hitman-2-Silent-Assassi?playlist=1" width="500" height="30" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+            `,
+            "Burnout Revenge": `
+                <iframe src="https://archive.org/embed/burnout-revenge-st?playlist=1" width="500" height="300" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+            `,
+            "MetalGearOST": `
+                <iframe src="https://archive.org/embed/metal-gear-solid-1998-ost?playlist=1" width="500" height="30" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+            `,
+            "RagnarokOnlineOST": `
+                <iframe src="https://archive.org/embed/Saladedemais_-_MPTeam_-_Ragnarok_Online_Selection?playlist=1" width="500" height="300" frameborder="0" webkitallowfullscreen="true" mozallowfullscreen="true" allowfullscreen></iframe>
+            `,
+            "Ridge Racer 4 OST": `
+                <iframe
+                    src="https://archive.org/embed/r4ridgeracertype4directaudioflac?playlist=1"
+                    width="500"
+                    height="300"
+                    frameborder="0"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true"
+                    allowfullscreen>
+                </iframe>
+            `,
+            "Ridge Racer 4 OST": `
+                <iframe
+                    src="https://archive.org/embed/r4ridgeracertype4directaudioflac?playlist=1"
+                    width="500"
+                    height="300"
+                    frameborder="0"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true"
+                    allowfullscreen>
+                </iframe>
+            `,
+            "Ridge Racer 5 OST": `
+                <iframe
+                    src="https://archive.org/embed/r4ridgeracertype4directaudioflac?playlist=1"
+                    width="500"
+                    height="300"
+                    frameborder="0"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true"
+                    allowfullscreen>
+                </iframe>
+            `,
+            "Ridge Racer 4 OST": `
+                <iframe
+                    src="https://archive.org/embed/r4ridgeracertype4directaudioflac?playlist=1"
+                    width="500"
+                    height="300"
+                    frameborder="0"
+                    webkitallowfullscreen="true"
+                    mozallowfullscreen="true"
+                    allowfullscreen>
+                </iframe>
+            `,
+
+
+            // Add more playlists here
+            "Example Playlist": `
+                <iframe
+                    src="https://archive.org/embed/example"
+                    width="500"
+                    height="300"
+                    frameborder="0"
+                    allowfullscreen>
+                </iframe>
+            `
+        };
+
+        const select = document.getElementById("playlistSelect");
+        const player = document.getElementById("player");
+
+        // Automatically populate dropdown
+        Object.keys(playlists).forEach(name => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            select.appendChild(option);
+        });
+
+        // Load iframe when selection changes
+        select.addEventListener("change", function () {
+            const selected = this.value;
+
+            if (selected && playlists[selected]) {
+                player.innerHTML = playlists[selected];
+            } else {
+                player.innerHTML = "";
+            }
+        });
+    </script>
+
+</body>
+</html>
